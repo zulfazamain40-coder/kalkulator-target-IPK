@@ -168,6 +168,35 @@ def cari_kombinasi_nilai(daftar_matkul_rencana, ip_minimal):
     rekursif(0, [], 0.0)
     return hasil_kombinasi
 
+    # =====================================================================
+# BAGIAN 4: ANGGOTA 4 (Muhammad Ariiq Ghibran - Penguji & Dokumentasi)
+# =====================================================================
+class MataKuliahPilihan(MataKuliah):
+    """Subclass (inheritance) dari MataKuliah untuk mata kuliah pilihan/peminatan."""
+    def __init__(self, nama, sks, nilai_huruf, kategori="Pilihan"):
+        super().__init__(nama, sks, nilai_huruf)
+        self.kategori = kategori
+
+    def info_matkul(self):
+        return f"{self.nama} [{self.kategori}] - {self.sks} SKS ({self.nilai_huruf})"
+
+
+def buat_rekap(mahasiswa):
+    """Menyusun ringkasan rekapitulasi lengkap dari objek Mahasiswa."""
+    ips = mahasiswa.hitung_ips()
+    ipk = mahasiswa.hitung_ipk()
+    total_sks_baru = sum(mk.sks for mk in mahasiswa.daftar_matkul)
+
+    return {
+        "nama": mahasiswa.nama,
+        "jumlah_matkul": len(mahasiswa.daftar_matkul),
+        "total_sks_semester": total_sks_baru,
+        "ips": ips,
+        "predikat_ips": tentukan_status_ipk(ips),
+        "ipk_kumulatif": ipk,
+        "predikat_ipk": tentukan_status_ipk(ipk)
+    }
+
 
 # =====================================================================
 # UJI COBA MANDIRI (DI PALING BAWAH)

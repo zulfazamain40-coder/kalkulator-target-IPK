@@ -1,81 +1,66 @@
-def konversi_nilai(huruf):
-    """Mengembalikan (bobot, keterangan) dari nilai huruf."""
-    huruf = huruf.strip().upper()
-
-    if huruf == "A":
-        bobot = 4.00
-        keterangan = "Cumlaude"
-    elif huruf == "A-":
-        bobot = 3.75
-        keterangan = "Sangat Baik"
-    elif huruf == "B+":
-        bobot = 3.50
-        keterangan = "Baik Sekali"
-    elif huruf == "B":
-        bobot = 3.00
-        keterangan = "Baik"
-    elif huruf == "C+":
-        bobot = 2.50
-        keterangan = "Cukup Baik"
-    elif huruf == "C":
-        bobot = 2.00
-        keterangan = "Cukup"
-    elif huruf == "D":
-        bobot = 1.00
-        keterangan = "Kurang"
-    elif huruf == "E":
-        bobot = 0.00
-        keterangan = "Gagal / Tidak Lulus"
-    else:
-        return None, "Nilai huruf tidak valid"
-
-    return bobot, keterangan
-
-
-def hitung_ipk(daftar_matkul):
+def konversi_nilai(nilai_huruf: str) -> float:
     """
-    daftar_matkul: list of (nama_matkul, sks, nilai_huruf)
-    IPK = total(bobot x SKS) / total SKS
+    Mengonversi nilai huruf mutu menjadi bobot angka (skala 4.00).
+    Dipanggil pada tahap perhitungan IPS dan IPK di flowchart.
+    Mengembalikan -1.0 jika input tidak valid.
     """
-    total_sks = 0
-    total_mutu = 0.0
+    if not isinstance(nilai_huruf, str):
+        return -1.0
 
-    for nama, sks, huruf in daftar_matkul:
-        bobot, ket = konversi_nilai(huruf)
-        if bobot is None:
-            print(f"Peringatan: nilai '{huruf}' pada {nama} dilewati.")
-        else:
-            total_sks += sks
-            total_mutu += bobot * sks
+    # Bersihkan spasi dan ubah ke huruf kapital agar 'a' atau ' b+ ' tetap terbaca
+    huruf = nilai_huruf.strip().upper()
 
-    if total_sks > 0:
-        return total_mutu / total_sks
+    skala_nilai = {
+        "A": 4.00,
+        "A-": 3.75,
+        "B+": 3.50,
+        "B": 3.00,
+        "C+": 2.50,
+        "C": 2.00,
+        "D": 1.00,
+        "E": 0.00
+    }
+
+    return skala_nilai.get(huruf, -1.0)
+
+
+def tentukan_status_ipk(hasil: float) -> str:
+    """
+    Menentukan predikat akademik berdasarkan skor akhir IP/IPK.
+    Dipanggil setelah proses hitung IPS atau IPK selesai di flowchart.
+    """
+    if not isinstance(hasil, (int, float)) or hasil < 0.0 or hasil > 4.00:
+        return "Skor Tidak Valid"
+
+    if hasil >= 3.51:
+        return "Dengan Pujian (Cumlaude)"
+    elif hasil >= 3.01:
+        return "Sangat Memuaskan"
+    elif hasil >= 2.76:
+        return "Memuaskan"
     else:
-        return 0.0
+        return "Cukup / Perlu Peningkatan"
 
 
+# =====================================================================
+# CONTOH PENGGUNAAN SESUAI ALUR FLOWCHART (UNTUK UJI COBA MANDIRI)
+# =====================================================================
 if __name__ == "__main__":
-    # Konversi satu nilai
-    nilai = input("Masukkan nilai huruf (A, A-, B+, B, C+, C, D, E): ")
-    bobot, ket = konversi_nilai(nilai)
+    # 1. Uji coba konversi_nilai() (Alur Menu 1: Hitung IPS)
+    bobot_1 = konversi_nilai("A")     # Output: 4.0
+    bobot_2 = konversi_nilai("b+")    # Output: 3.5
+    bobot_invalid = konversi_nilai("Z")  # Output: -1.0
 
-    if bobot is None:
-        print("Nilai yang dimasukkan tidak valid.")
-    else:
-        print(f"Nilai {nilai.upper()} -> bobot {bobot:.2f} ({ket})")
+    print(f"Bobot A  : {bobot_1}")
+    print(f"Bobot b+ : {bobot_2}")
+    print(f"Bobot Z  : {bobot_invalid}")
 
-    # Hitung IPK
-    print("\n--- Hitung IPK ---")
-    matkul = [
-        ("Algoritma",       3, "A"),
-        ("Basis Data",      3, "B+"),
-        ("Statistika",      2, "A-"),
-        ("Jaringan",        3, "C+"),
-        ("Pemrograman Web", 3, "B"),
-    ]
+    # 2. Simulasi hitung IPS sederhana (3 SKS nilai A, 2 SKS nilai B+)
+    total_mutu = (3 * bobot_1) + (2 * bobot_2)
+    total_sks = 3 + 2
+    hasil_ips = round(total_mutu / total_sks, 2)
 
-    for nama, sks, huruf in matkul:
-        bobot, ket = konversi_nilai(huruf)
-        print(f"{nama:<18} {sks} SKS  {huruf:<3} {bobot:.2f}  {ket}")
-
-    print(f"\nIPK: {hitung_ipk(matkul):.2f}")
+    # 3. Uji coba tentukan_status_ipk(hasil) sebelum output ditampilkan
+    predikat = tentukan_status_ipk(hasil_ips)
+    print(f"\nSkor Akhir IPS : {hasil_ips}")
+    print(f"Predikat       : {predikat}")

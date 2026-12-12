@@ -8,9 +8,9 @@ Aplikasi berbasis web menggunakan Python dan Streamlit untuk menghitung Indeks P
 3. **Simulasi Target IPK:** Menghitung minimal IP semester depan yang dibutuhkan dan memberikan hingga 3 opsi kombinasi nilai menggunakan algoritma rekursif.
 
 ## 👥 Pembagian Peran Tim (Kelompok 24)
-* **Zulfa Zamain:** Pengembang Antarmuka (`app.py`) & Deployment Streamlit Cloud
 * **Muhammad Thalhah Hasan:** Analis, Perancang Alur, `konversi_nilai()`, & `tentukan_status_ipk()`
 * **Muhammad Abidzar:** Pengembang Logika Inti (`class MataKuliah`, `class Mahasiswa`, `hitung_ip_minimal()`, & `cari_kombinasi_nilai()`)
+* **Zulfa Zamain:** Pengembang Antarmuka (`app.py`) & Deployment Streamlit Cloud
 * **Muhammad Ariiq Ghibran:** Penguji, Dokumentasi (`README.md`), `class MataKuliahPilihan`, & `buat_rekap()`
 
 ## 💻 Cara Menjalankan di Lokal

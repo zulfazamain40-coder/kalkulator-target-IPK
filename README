@@ -1,0 +1,44 @@
+# 🎓 KalkuIPK: Kalkulator & Simulasi Target IPK
+
+Aplikasi berbasis web yang dikembangkan menggunakan **Python** dan **Streamlit** untuk membantu mahasiswa menghitung Indeks Prestasi Semester (IPS), Indeks Prestasi Kumulatif (IPK), serta menyimulasikan strategi pencapaian target IPK pada semester berikutnya beserta rekomendasi kombinasi nilai mata kuliah.
+
+🔗 **Demo Aplikasi Live (Streamlit Cloud):**  
+[https://kalkulator-target-ipk-r82fu8wzst4qjcbijuh3py.streamlit.app](https://kalkulator-target-ipk-r82fu8wzst4qjcbijuh3py.streamlit.app)
+
+---
+
+## 👥 Anggota Kelompok 24 & Pembagian Peran
+
+Proyek ini disusun untuk memenuhi Tugas Akhir Mata Kuliah **Dasar-Dasar Pemrograman (DDP)** Program Studi Teknik Informatika, STT Terpadu Nurul Fikri (Angkatan 2026):
+
+| No | Nama Anggota | Peran & Tanggung Jawab |
+| :--- | :--- | :--- |
+| 1 | **Muhammad Thalhah Hasan** | Perancangan alur flowchart, fungsi `konversi_nilai()` (dictionary skala bobot), dan `tentukan_status_ipk()` (percabangan predikat). |
+| 2 | **Muhammad Abidzar** | Pengembang inti logika OOP (`class MataKuliah`, `class Mahasiswa`), perhitungan simulasi `hitung_ip_minimal()`, dan algoritma rekursif `cari_kombinasi_nilai()` dengan *pruning*. |
+| 3 | **Zulfa Zamain** | Perancang & pengembang antarmuka web Streamlit (`app.py`), manajemen *state* (`st.session_state`), integrasi tabel Markdown bebas `pandas`, serta *deployment* ke GitHub & Streamlit Cloud. |
+| 4 | **Muhammad Ariiq Ghibran** | Penerapan konsep OOP *inheritance* (`class MataKuliahPilihan`), penyusunan fungsi ringkasan `buat_rekap()`, pengujian 5 skenario sistem, serta dokumentasi `README.md`. |
+
+---
+
+## ✨ Fitur Utama Aplikasi
+
+1. **📊 Hitung IP Semester (IPS)**
+   * Input daftar mata kuliah semester berjalan beserta jumlah SKS, nilai huruf (`A` hingga `E`), dan penanda kategori **Wajib** atau **Pilihan/Peminatan**.
+   * Menampilkan tabel rekap otomatis berisi bobot angka, poin mutu (`SKS × Bobot`), total SKS, nilai IPS, dan predikat akademik.
+2. **📈 Hitung IPK Kumulatif**
+   * Menggabungkan riwayat IPK dan total SKS semester sebelumnya dengan data mata kuliah baru dari Tab 1 secara otomatis menggunakan `st.session_state`.
+3. **🎯 Simulasi Target IPK & Rekomendasi Nilai**
+   * Menghitung nilai **Minimal IP Semester Depan** yang harus diraih untuk mencapai target IPK yang diinginkan.
+   * Memberikan hingga **3 opsi kombinasi nilai huruf** secara rekursif berdasarkan daftar mata kuliah rencana semester depan (dilengkapi validasi otomatis apabila target melebihi batas maksimal `4.00`).
+
+---
+
+## 📂 Struktur Repositori
+
+```text
+kalkulator-target-IPK/
+├── app.py               # Antarmuka pengguna (UI) berbasis Streamlit & manajemen session_state
+├── logika.py            # Modul logika perhitungan, OOP (inheritance), simulasi, dan rekursi
+├── requirements.txt     # Daftar dependensi library (streamlit) untuk deployment Streamlit Cloud
+├── .gitignore           # Filter pengecualian file cache lokal (__pycache__, .venv, dll.)
+└── README.md            # Dokumentasi proyek dan panduan penggunaan
